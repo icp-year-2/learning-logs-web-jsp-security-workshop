@@ -27,7 +27,7 @@ ALTER TABLE entries AUTO_INCREMENT = 1;
 -- Insert a default user (needed because topics now require user_id)
 -- Password: "Test@123" → BCrypt hashed (you'll see a $2a$10$... string)
 INSERT INTO users (username, email, password) VALUES
-('testuser', 'test@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy');
+('testuser', 'test@example.com', '$2a$10$yUK8SPXB.NwRSviTxcIVHOxtfvwjGEe600j9g2H5xi3Y4l54A5jLa');
 
 -- ========== UPDATED for Week 5 ==========
 -- Topics now include user_id (all assigned to testuser, id=1)
