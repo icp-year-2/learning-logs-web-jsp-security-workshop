@@ -234,9 +234,11 @@ Same pattern as `RegisterServlet`:
 | **Error** | `request.getRequestDispatcher(...).forward(...)` | Preserves request data — `${param.username}` shows typed value, `${error}` shows message |
 | **Success** | `response.sendRedirect(...)` | Post/Redirect/Get — prevents form resubmission on browser refresh |
 
-### No Session Yet — Login Doesn't Persist
+### No Session Yet — Login Doesn't Persist (and No Logout)
 
 After a successful login, the user is redirected to `/topic`. But the app **doesn't remember** who logged in. If you navigate away and come back, there's no way to know the user's identity.
+
+This also means there's **no logout** — because there's nothing to log out of. Logout means destroying a session, and sessions don't exist yet.
 
 This is because **session management** isn't implemented yet. That's Week 7:
 
@@ -245,7 +247,21 @@ This is because **session management** isn't implemented yet. That's Week 7:
 HttpSession session = request.getSession();
 session.setAttribute("userId", user.getId());
 session.setAttribute("username", user.getUsername());
+
+// Week 7 adds this for logout:
+request.getSession().invalidate();
+response.sendRedirect(request.getContextPath() + "/login");
 ```
+
+What Week 7 completes:
+
+| Feature | Week 5 (Now) | Week 7 (Sessions) |
+|---------|-------------|-------------------|
+| Login | Validates credentials | Validates + creates session |
+| Logout | Not possible | Destroys session, redirects to login |
+| Identity | Unknown after redirect | `session.getAttribute("userId")` on every request |
+| Topic ownership | Hardcoded `userId = 1` | Uses logged-in user's ID |
+| Page protection | Anyone can visit `/topic` | Session filter redirects to `/login` |
 
 For now, login validates credentials correctly but doesn't persist the login state.
 
